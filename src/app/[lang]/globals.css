@@ -1,64 +1,282 @@
 @import "tailwindcss";
 
+/* === إضافة ألوان الوضع المضيء "فجر السديم" === */
 
-
+/* ألوان الخلفيات السطحية */
 :root {
-  /* ألوان الوضع المضيء */
-  --background-light: #ffffff;
-  --foreground-light: #1a0b3b;
-  --primary-light: #1a0b3b;
-  --secondary-light: #a855f7;
-  --accent-light: #3b82f6;
-
-  /* ألوان الوضع المظلم */
-  --background-dark: #1a0b3b;
-  --foreground-dark: #ffffff;
-  --primary-dark: #1a0b3b;
-  --secondary-dark: #a855f7;
-  --accent-dark: #3b82f6;
-
-  /* ألوان افتراضية (تبدأ بالمظلمة) */
-  --background: var(--background-dark);
-  --foreground: var(--foreground-dark);
-  --primary: var(--primary-dark);
-  --secondary: var(--secondary-dark);
-  --accent: var(--accent-dark);
+  /* الوضع المضيء */
+  --background-light: #EABDE6; /* سماوي ثلجي */
+  --surface-light: #D69ADE; /* بنفسجي فاتح جداً */
+  --foreground-light: #AA60C8; /* كحلي غامق */
+  
+  /* التدرجات المضيئة */
+  --gradient-light-from: #F8FAFC;
+  --gradient-light-via: #F3E8FF;
+  --gradient-light-to: #EFF6FF;
+  
+  /* الألوان الأساسية */
+  --primary-light: #7C3AED; /* بنفسجي ملكي */
+  --primary-light-soft: #8B5CF6; /* بنفسجي حيوي */
+  --primary-light-glow: #DDD6FE; /* توهج بنفسجي ناعم */
+  
+  /* ألوان النصوص */
+  --text-heading-light: #1E293B; /* كحلي غامق */
+  --text-body-light: #475569; /* رمادي مزرق */
+  --text-muted-light: #64748B; /* رمادي ناعم */
+  
+  /* ألوان التوكيد */
+  --accent-sky-light: #bd0ee9; /* أزرق سماوي */
+  --accent-pink-light: #EC4899; /* وردي دافئ */
+  --accent-teal-light: #2DD4BF; /* فيروزي هادئ */
+  
+  /* تأثيرات خاصة */
+  --glass-light: rgba(255, 255, 255, 0.85); /* زجاج ثلجي */
+  --shadow-light: rgba(124, 58, 237, 0.1); /* ظل بنفسجي خفيف */
+  --star-light: rgba(139, 92, 246, 0.3); /* نجوم بنفسجية */
 }
 
 /* عند تفعيل الوضع المضيء */
 .light {
   --background: var(--background-light);
+  --surface: var(--surface-light);
   --foreground: var(--foreground-light);
+  
   --primary: var(--primary-light);
-  --secondary: var(--secondary-light);
-  --accent: var(--accent-light);
+  --primary-soft: var(--primary-light-soft);
+  --primary-glow: var(--primary-light-glow);
+  
+  --text-heading: var(--text-heading-light);
+  --text-body: var(--text-body-light);
+  --text-muted: var(--text-muted-light);
+  
+  --accent-sky: var(--accent-sky-light);
+  --accent-pink: var(--accent-pink-light);
+  --accent-teal: var(--accent-teal-light);
+  
+  --glass: var(--glass-light);
+  --shadow: var(--shadow-light);
+  --star-color: var(--star-light);
 }
 
-/* عند تفعيل الوضع المظلم */
-.dark {
-  --background: var(--background-dark);
-  --foreground: var(--foreground-dark);
-  --primary: var(--primary-dark);
-  --secondary: var(--secondary-dark);
-  --accent: var(--accent-dark);
-}
-
+/* تحديث التيم الرئيسي */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
-  --color-secondary: var(--secondary);
-  --color-accent: var(--accent);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-
-  /* إضافة ألوان مخصصة للاستخدام في Tailwind */
-  --color-nebula: #1a0b3b;
-  --color-star-purple: #a855f7;
-  --color-star-blue: #3b82f6;
-  --color-star-cyan: #06b6d4;
-  --color-star-pink: #ec4899;
+  --color-secondary: var(--accent-sky);
+  --color-accent: var(--accent-pink);
+  
+  /* إضافة ألوان جديدة */
+  --color-surface: var(--surface);
+  --color-text-heading: var(--text-heading);
+  --color-text-body: var(--text-body);
+  --color-text-muted: var(--text-muted);
+  
+  /* ألوان الوضع المضيء */
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-glow: var(--primary-glow);
+  --color-accent-sky: var(--accent-sky);
+  --color-accent-pink: var(--accent-pink);
+  --color-accent-teal: var(--accent-teal);
+  
+  /* تأثيرات */
+  --color-glass: var(--glass);
+  --color-shadow: var(--shadow);
+  --color-star: var(--star-color);
 }
+/* في globals.css - إضافة في النهاية */
+/* === تحسينات خاصة بالوضع المضيء على المكونات === */
+
+/* إطارات الصور في الوضع المضيء */
+.light .relative.group img {
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 
+    0 8px 32px rgba(124, 58, 237, 0.15),
+    inset 0 0 40px rgba(255, 255, 255, 0.6);
+}
+
+/* تأثيرات Hover في الوضع المضيء */
+.light .group:hover .glass-cloud {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(124, 58, 237, 0.3);
+  transform: translateY(-4px);
+  transition: all 0.3s ease;
+}
+
+/* حزم الضوء في الوضع المضيء */
+.light .light-beam {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(124, 58, 237, 0.2),
+    rgba(14, 165, 233, 0.1),
+    transparent
+  );
+  animation: beam-sweep 6s infinite alternate;
+}
+
+@keyframes beam-sweep {
+  0% { transform: translateX(-200px) rotate(15deg); opacity: 0.3; }
+  100% { transform: translateX(200px) rotate(15deg); opacity: 0.7; }
+}
+
+/* جسيمات الطفو في الوضع المضيء */
+.light .floating-particle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(139, 92, 246, 0.2),
+    rgba(124, 58, 237, 0.1) 50%,
+    transparent 70%
+  );
+  animation: float-particle 20s infinite linear;
+}
+
+@keyframes float-particle {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  100% { transform: translate(100vw, 100vh) rotate(360deg); }
+}
+/* === أنماط خاصة بالوضع المضيء === */
+.light body {
+  background: linear-gradient(
+    135deg, 
+    var(--gradient-light-from) 0%, 
+    var(--gradient-light-via) 50%, 
+    var(--gradient-light-to) 100%
+  );
+  color: var(--text-body);
+ 
+}
+
+/* الزجاج في الوضع المضيء */
+.light .glass-cloud,
+.light .glass-effect {
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(124, 58, 237, 0.1);
+  box-shadow: 
+    0 4px 20px rgba(124, 58, 237, 0.08),
+    0 8px 40px rgba(124, 58, 237, 0.05);
+}
+
+/* النجوم في الوضع المضيء */
+.light .animate-stars,
+.light .animate-stars-slow {
+  background-image: radial-gradient(
+    2px 2px at 50% 50%,
+    var(--star-color) 50%,
+    transparent 100%
+  );
+}
+
+/* التأثيرات المتوهجة */
+.light .text-glow-purple {
+  text-shadow: 
+    0 0 20px rgba(124, 58, 237, 0.3),
+    0 0 40px rgba(124, 58, 237, 0.2),
+    0 0 60px rgba(124, 58, 237, 0.1);
+}
+
+/* الأزرار في الوضع المضيء */
+.light button.bg-gradient-to-r {
+  background-image: linear-gradient(
+    135deg,
+    var(--primary-soft) 0%,
+    var(--accent-sky) 100%
+  );
+  color: white;
+  box-shadow: 0 4px 20px rgba(124, 58, 237, 0.3);
+}
+
+/* البطاقات في الوضع المضيء */
+.light .card-light {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(124, 58, 237, 0.15);
+  box-shadow: 
+    0 4px 16px rgba(124, 58, 237, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* السديم في الوضع المضيء */
+.light .nebula-light {
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(221, 214, 254, 0.6) 0%,
+    rgba(199, 210, 254, 0.4) 30%,
+    rgba(224, 231, 255, 0.2) 60%,
+    transparent 100%
+  );
+}
+
+/* إطارات الصور */
+.light .image-frame-light {
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 
+    0 8px 32px rgba(124, 58, 237, 0.15),
+    inset 0 0 40px rgba(255, 255, 255, 0.6);
+}
+
+/* تأثيرات خاصة بالدخول */
+.light .fade-in-light {
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(255, 255, 255, 0.9) 20%,
+    rgba(255, 255, 255, 0.95) 50%,
+    rgba(255, 255, 255, 0.9) 80%,
+    transparent
+  );
+}
+
+/* تحسينات للعناوين */
+.light h1, .light h2, .light h3 {
+  background: linear-gradient(
+    135deg,
+    var(--primary) 0%,
+    var(--accent-sky) 50%,
+    var(--accent-pink) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 2px 10px rgba(124, 58, 237, 0.1);
+}
+
+/* تحسينات للروابط */
+.light a {
+  color: var(--primary-soft);
+  text-decoration: none;
+  position: relative;
+}
+
+.light a:hover::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--primary-soft),
+    transparent
+  );
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% { opacity: 0.3; }
+  50% { opacity: 1; }
+  100% { opacity: 0.3; }
+}
+ 
 
 body {
   background: var(--background);
@@ -547,9 +765,6 @@ body {
 /* ===========================================
    أنماط خاصة بالوضع المضيء
 =========================================== */
-.light body {
-  background: linear-gradient(to bottom, #ffffff, #f8f9ff);
-}
 
 .light .glass-cloud {
   background: rgba(255, 255, 255, 0.8);
@@ -674,4 +889,80 @@ body {
   to {
     transform: rotate(0deg);
   }
+}
+/* === تحسينات للوضع المضيء فقط === */
+
+/* للسحب في الوضع المضيء */
+.light .brightness-125 {
+  filter: brightness(1.25);
+}
+
+/* للنصوص في الوضع المضيء */
+.light .text-slate-800 {
+  color: #1e293b;
+}
+
+.light .text-slate-700 {
+  color: #334155;
+}
+
+.light .text-violet-600 {
+  color: #7c3aed;
+}
+
+/* تأثيرات الظل في الوضع المضيء */
+.light .drop-shadow-\[0_0_30px_rgba\(124\2c 58\2c 237\2c 0\.4\)\] {
+  filter: drop-shadow(0 0 30px rgba(124, 58, 237, 0.4));
+}
+
+.light .drop-shadow-\[0_0_40px_rgba\(124\2c 58\2c 237\2c 0\.5\)\] {
+  filter: drop-shadow(0 0 40px rgba(124, 58, 237, 0.5));
+}
+
+/* خلفيات التدرج في الوضع المضيء */
+.light .bg-gradient-to-br\.from-slate-50\/90\.via-purple-50\/80\.to-blue-50\/90 {
+  background-image: linear-gradient(to bottom right, 
+    rgba(248, 250, 252, 0.9), 
+    rgba(243, 232, 255, 0.8), 
+    rgba(239, 246, 255, 0.9));
+}
+
+.light .bg-gradient-to-r\.from-yellow-100\/10\.via-purple-100\/5\.to-blue-100\/10 {
+  background-image: linear-gradient(to right, 
+    rgba(254, 243, 199, 0.1), 
+    rgba(243, 232, 255, 0.05), 
+    rgba(219, 234, 254, 0.1));
+}
+
+.light .bg-gradient-to-r\.from-violet-200\/20\.to-pink-200\/10 {
+  background-image: linear-gradient(to right, 
+    rgba(221, 214, 254, 0.2), 
+    rgba(251, 207, 232, 0.1));
+}
+
+/* خاصية mix-blend */
+.mix-blend-overlay {
+  mix-blend-mode: overlay;
+}
+
+
+.container2 {
+    width: 100%;
+    @media (width >= 40rem /* 640px */) {
+        max-width: 40rem /* 640px */;
+    }
+    @media (width >= 48rem /* 768px */) {
+        max-width: 48rem /* 768px */;
+    }
+    @media (width >= 64rem /* 1024px */) {
+        max-width: 64rem /* 1024px */;
+    }
+    @media (width >= 80rem /* 1280px */) {
+        max-width: 80rem /* 1280px */;
+    }
+    @media (width >= 96rem /* 1536px */) {
+        max-width: 105rem /* 1536px */;
+        padding: 0px;
+        margin: 0px;
+    }
 }

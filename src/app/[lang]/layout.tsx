@@ -1,6 +1,8 @@
+// app/[lang]/layout.tsx
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css"; // ✅ تم تصحيح المسار (نقطتين للخروج للمجلد الأب)
+import { ThemeProvider } from "../providers/ThemeProvider"; // المسار المعدل
+import "./globals.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -30,7 +32,9 @@ export default function RootLayout({
   return (
     <html lang={params.lang} dir={direction}>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        {children}
+        <ThemeProvider>
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );

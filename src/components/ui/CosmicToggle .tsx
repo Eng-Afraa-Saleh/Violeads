@@ -1,20 +1,23 @@
+// CosmicToggle.tsx
 "use client";
 
-import { useState } from "react";
-
+import { useTheme } from "@/app/providers/ThemeProvider";
+import { useState, useEffect } from "react";
  
 const CosmicToggle = () => {
-  const [darkMode, setDarkMode] = useState(true);
+  const { theme, toggleTheme } = useTheme();
   const [isAnimating, setIsAnimating] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
-  const toggleDarkMode = () => {
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const handleToggle = () => {
     if (isAnimating) return;
     
     setIsAnimating(true);
-    setDarkMode(!darkMode);
-    
-    // تغيير الوضع في التطبيق بالكامل
-    document.documentElement.classList.toggle('dark');
+    toggleTheme();
     
     // تأثير صوتي (اختياري)
     if (typeof window !== 'undefined') {
@@ -26,11 +29,20 @@ const CosmicToggle = () => {
     setTimeout(() => setIsAnimating(false), 800);
   };
 
+  // تجنب التصيير حتى يتم تحميل المكون على العميل
+  if (!mounted) {
+    return (
+      <div className="relative w-10 h-10 rounded-full bg-gray-800 animate-pulse" />
+    );
+  }
+
+  const darkMode = theme === "dark";
+
   return (
     <div className="relative">
       {/* زر التبديل الرئيسي */}
       <button
-        onClick={toggleDarkMode}
+        onClick={handleToggle}
         className={`
           relative w-10 h-10 rounded-full 
           flex items-center justify-center 
@@ -207,9 +219,6 @@ const CosmicToggle = () => {
         }
         ${isAnimating ? 'scale-150 opacity-40' : ''}
       `} />
-
-      {/* النص التوضيحي */}
-      
 
       {/* النجوم الطائرة (فقط في الوضع الليلي) */}
       {darkMode && (
